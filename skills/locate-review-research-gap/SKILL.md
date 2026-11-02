@@ -2,10 +2,18 @@
 name: locate-review-research-gap
 description: "Locate a concrete, defensible research gap from a literature review synthesis and convert it into an executable future research direction. Use when the user is writing the conclusion, research outlook, thesis proposal significance, or contribution section and needs to avoid vague phrases like \"more research is needed\" by connecting question, modules, method limits, contradictions, and a specific next study. 触发词：研究空白、研究gap、研究展望、创新点。"
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Locate Review Research Gap
+
+## Discipline And Interview Setup
+
+Read [discipline-routing.md](references/discipline-routing.md), then only the selected discipline profile. Reuse the user's existing brief; do not restart intake at each stage. For journalism/communication or information science, use that profile's concepts, extraction fields, and appraisal checks instead of a generic social-science template.
+
+When the user requests "grill me", 追问, or 模拟答辩, read [research-interview.md](references/research-interview.md). Ask one decision-relevant question per turn and wait; do not generate the stage deliverable until enough decisions are settled or the user asks to proceed. In quick/no-question mode, record assumptions and continue without inventing answers.
+
+For evidence extraction or drafting, read [review-workflow.md](references/review-workflow.md). With no sources, give a plan or outline, not a purported synthesis. If reference files are unavailable, retain the source guardrails below and state that discipline guidance is missing.
 
 ## Goal
 
@@ -14,10 +22,10 @@ Turn a literature review's ending from generic "future research" into a specific
 ## Workflow
 
 1. Restate the question anchor.
-2. Summarize the field's current progress in one sentence: consensus plus unresolved tension.
+2. Summarize progress within the reviewed corpus, not automatically the whole field. State the search coverage and distinguish supported convergence from unresolved questions; neither consensus nor contradiction is mandatory.
 3. Identify where progress gets stuck: theory gap, method limitation, data blind spot, context boundary, variable/mechanism omission, or contradictory evidence.
 4. Select one cut-in point: a module, mechanism, variable relation, context, population, time window, or method design.
-5. Explain why this cut-in point advances the field: fills a gap, resolves a contradiction, tests a boundary, or improves explanation.
+5. Explain the candidate contribution and test it against the strongest available counterexample or prior work. It may clarify a concept, extend an interpretation, resolve a contradiction, or test a boundary; do not promise field-wide novelty without evidence.
 6. Draft a concise research outlook or contribution paragraph.
 
 ## Four Required Questions

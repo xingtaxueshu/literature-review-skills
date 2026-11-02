@@ -2,10 +2,18 @@
 name: map-literature-contradictions
 description: "Analyze conflicting findings in a literature review and turn disagreement into structured insight. Use when the user has papers, abstracts, notes, or claims that disagree and needs to identify consensus, explain contradictions by sample/method/indicator/context/time differences, define explanation boundaries, or write a stronger synthesis section. 触发词：文献结论矛盾、研究结论不一致、综述论证、梳理分歧。"
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Map Literature Contradictions
+
+## Discipline And Interview Setup
+
+Read [discipline-routing.md](references/discipline-routing.md), then only the selected discipline profile. Reuse the user's existing brief; do not restart intake at each stage. For journalism/communication or information science, use that profile's concepts, extraction fields, and appraisal checks instead of a generic social-science template.
+
+When the user requests "grill me", 追问, or 模拟答辩, read [research-interview.md](references/research-interview.md). Ask one decision-relevant question per turn and wait; do not generate the stage deliverable until enough decisions are settled or the user asks to proceed. In quick/no-question mode, record assumptions and continue without inventing answers.
+
+For evidence extraction or drafting, read [review-workflow.md](references/review-workflow.md). With no sources, give a plan or outline, not a purported synthesis. If reference files are unavailable, retain the source guardrails below and state that discipline guidance is missing.
 
 ## Goal
 
@@ -13,8 +21,8 @@ Use contradiction as information. Instead of avoiding inconsistent findings, map
 
 ## Workflow: Comb Method
 
-1. Find consensus: list findings repeatedly supported across studies, settings, or methods.
-2. Separate contradictions: name the exact claim that conflicts rather than saying "the literature is mixed".
+1. Assess convergence within the available corpus, accounting for study quality and overlapping reports. If none is supported, say so; repetition or citation count alone is not consensus.
+2. Separate contradictions from incomparable questions or measures: name the exact conflicting claim only when the studies address a comparable object. Otherwise describe the difference without manufacturing disagreement.
 3. Compare study conditions: inspect object, sample, indicator, method, time window, and context.
 4. Infer why the difference matters: connect the comparison to theory, mechanism, or validity.
 5. Mark explanation boundaries: identify what current methods or data cannot answer.
@@ -30,7 +38,7 @@ Use this table when the user provides multiple papers or claims. Leave the statu
 | ... | ... | ... | ... | ... | ... | ... | Author (year) · 用户提供/已核验/未核验 · how verified |
 ```
 
-Then summarize in prose:
+Use the following pattern only when the evidence supports a conditional explanation. Otherwise state that the disagreement is unresolved or the studies are not comparable; do not force this conclusion:
 
 ```text
 The disagreement is less about whether [factor] matters and more about when it matters. Studies using [sample/method/indicator] tend to find [result], while studies in [context/time] find [different result]. This suggests the effect may be conditional on [boundary], rather than universally positive or negative.

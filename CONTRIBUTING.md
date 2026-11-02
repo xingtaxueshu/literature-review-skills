@@ -24,6 +24,20 @@ Before changing scope, check whether the requested improvement belongs in the cu
 
 ## Adding A New Skill
 
+For a new discipline that uses the same review stages, add a profile instead of another near-identical skill. Start with [the template](references/disciplines/_template.md), register the field in [discipline routing](references/discipline-routing.md), and add a normal-use and ambiguity/boundary case in `evals/scenarios.json`. Document the concepts, evidence units, search plan, appraisal criteria, and synthesis limits. Do not present candidate theories or keywords as established literature findings.
+
+Root `references/` is authoritative. After edits:
+
+```bash
+python3 scripts/sync_references.py
+bash scripts/check_references_sync.sh
+python3 -m unittest discover -s tests -v
+```
+
+The check reports missing, differing, and extra files recursively. The sync command does not delete extra files; review obsolete copies explicitly. Single-stage installations must include their full local `references/` tree. Behavioral evaluation is separate from structural checks; see [evals](evals/README.md).
+
+## Adding A Workflow Stage
+
 A new skill should solve a distinct research workflow problem. It needs a clear description that says when to use it, a compact operational process, and an output format that supports research decisions rather than replacing them.
 
 Include at least one example when it clarifies expected use. The example should show how the skill supports critical judgment, evidence tracking, and transparent uncertainty.

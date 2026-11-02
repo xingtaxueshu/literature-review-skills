@@ -1,8 +1,8 @@
 ---
 name: literature-review-skills
-description: "Use when the user wants to do a literature review but does not know which step to start with, or asks which of the five literature-review skills (refine question, decompose modules, compare methods, map contradictions, locate research gap) to use. 用户要做文献综述但不知从哪步开始时使用；也用于选题太宽、综述结构、方法比较、文献矛盾、研究空白等综述各阶段的分流。"
+description: "Guide literature reviews from question refinement to evidence-grounded drafting, including journalism and communication, library and information science, and other disciplines. Use for 文献综述、新闻传播、情报学、综述写作、研究空白, or grill me / 追问 / 模拟答辩 about a review."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Literature Review Skills
@@ -10,6 +10,28 @@ metadata:
 This is the entry point for the five literature-review skills in this repository.
 
 Use it when a user wants help with a literature review but has not yet chosen a specific skill. Route the user to the smallest skill that matches the current stage of work.
+
+## Start Here
+
+Read [discipline routing](references/discipline-routing.md), then only the matching discipline profile. Read [review workflow](references/review-workflow.md) for search, extraction, and drafting. Read [research interview](references/research-interview.md) when the user requests grill me, pressure-testing, or has unresolved scope decisions.
+
+Use the user's language. Reuse information already supplied. Establish review type, question, discipline, scope, and available evidence. A scoped conceptual or historical question is valid; do not force causal hypotheses onto every review.
+
+For a complete review, follow the five stages below and then the drafting workflow. With no sources, provide a search plan and outline, not literature findings. With sources, draft thematic synthesis with claim-to-source links and explicit limitations.
+
+## Loading Stage Instructions
+
+Resolve paths relative to this SKILL.md, not the working directory. Open the selected file before executing its workflow; naming a skill is not enough:
+
+| Stage | File to read |
+|---|---|
+| Question | [refine-literature-question](skills/refine-literature-question/SKILL.md) |
+| Structure | [decompose-review-modules](skills/decompose-review-modules/SKILL.md) |
+| Methods | [compare-research-methods](skills/compare-research-methods/SKILL.md) |
+| Synthesis | [map-literature-contradictions](skills/map-literature-contradictions/SKILL.md) |
+| Gap | [locate-review-research-gap](skills/locate-review-research-gap/SKILL.md) |
+
+If an installer omitted these files, report which are missing and request the complete repository or installation of the named stage skills. Do not claim to have loaded absent instructions. Individual stage skills carry their own references and remain usable independently.
 
 ## Skill Map
 
@@ -26,9 +48,9 @@ Use it when a user wants help with a literature review but has not yet chosen a 
 
 ## Source Integrity
 
-Before starting any step, ask whether the user has real references (full records, abstracts, or notes). Follow `references/source-integrity.md`: use only sources the user provided or that are verified, tag each with a status (用户提供 / 已核验 / 未核验), and write "未查到" instead of completing authors, year, journal, or pages. If the user has no references yet, say so in the output and give a method framework without literature claims. If that file is not available, still apply these rules.
+Before starting, check whether real references (full records, abstracts, or notes) are already available. Ask only if this is unresolved and the user has not requested no questions; otherwise record the evidence limit and proceed with a plan. Follow `references/source-integrity.md`: use only sources the user provided or that are verified, tag each with a status (用户提供 / 已核验 / 未核验), and write "未查到" instead of completing authors, year, journal, or pages. If the user has no references yet, say so in the output and give a method framework without literature claims. If that file is not available, still apply these rules.
 
-Every skill ends with the same closing sections, in this order: `## 段落草稿（需作者改写并核对来源）` (only for skills that draft a paragraph), `## 待核实清单`, `## 给作者的问题`. See `references/output-contract.md`.
+Read `references/output-contract.md`. Final deliverables end with `## 待核实清单` and `## 给作者的问题`; draft sections use `## 段落草稿（需作者改写并核对来源）` in the position specified by the stage or review workflow. Intermediate interview turns are exempt. In no-question mode, retain the author-question heading with "无（按要求不追加提问）".
 
 ## Recommended Sequence
 

@@ -2,10 +2,18 @@
 name: decompose-review-modules
 description: "Decompose a refined research question for a literature review into 3-5 clear, mostly non-overlapping review modules. Use when the user has a core review question and needs to build a literature review structure, reading map, subsection outline, coding scheme, or module-based search plan instead of listing papers author by author. 触发词：综述结构、拆模块、综述提纲、检索计划。"
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Decompose Review Modules
+
+## Discipline And Interview Setup
+
+Read [discipline-routing.md](references/discipline-routing.md), then only the selected discipline profile. Reuse the user's existing brief; do not restart intake at each stage. For journalism/communication or information science, use that profile's concepts, extraction fields, and appraisal checks instead of a generic social-science template.
+
+When the user requests "grill me", 追问, or 模拟答辩, read [research-interview.md](references/research-interview.md). Ask one decision-relevant question per turn and wait; do not generate the stage deliverable until enough decisions are settled or the user asks to proceed. In quick/no-question mode, record assumptions and continue without inventing answers.
+
+For evidence extraction or drafting, read [review-workflow.md](references/review-workflow.md). With no sources, give a plan or outline, not a purported synthesis. If reference files are unavailable, retain the source guardrails below and state that discipline guidance is missing.
 
 ## Goal
 
@@ -16,9 +24,9 @@ Convert one core research question into a small set of review modules that cover
 1. Restate the core question in one sentence.
 2. Identify the main actors, mechanisms, outcomes, contexts, and constraints embedded in the question.
 3. Propose 3-5 modules that are independent enough to become review sections.
-4. Check overlap: if one paper naturally belongs to three modules, the module boundaries are probably weak.
+4. Check whether sub-questions repeat. A paper may inform several modules; record separate evidence contributions rather than forcing each paper into one bucket.
 5. Check coverage: the modules together should explain the main question's key dimensions.
-6. Flag likely dense, thin, or promising modules based on expected literature distribution.
+6. Assess coverage only from the supplied or retrieved corpus. Without it, label module coverage "not assessed"; do not infer a gap or literature density from the outline.
 
 ## Module Design Rules
 
@@ -27,7 +35,7 @@ Good modules should be:
 - Mutually distinguishable: each module asks a different sub-question.
 - Collectively useful: together they help answer the core question.
 - Literature-searchable: each can generate keywords, inclusion criteria, and section titles.
-- Analytical rather than decorative: avoid generic buckets like "background", "status", or "problems" unless they express a real mechanism.
+- Analytical rather than decorative: use a distinct synthesis task for each section, including conceptual or historical tasks; a mechanism is not mandatory.
 
 ## Common Module Axes
 
